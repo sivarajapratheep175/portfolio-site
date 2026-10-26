@@ -1,11 +1,8 @@
 import "./Navbar.css";
-import ZorvexLogo from "./ZorvexLogo";
 
 function Navbar() {
   return (
     <nav className="navbar">
-      <ZorvexLogo />
-
       <div className="navbar-right">
         <div className="nav-links">
           <a href="#about">About</a>
