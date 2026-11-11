@@ -5,7 +5,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-meta">
         <p>Designed &amp; built with purpose.</p>
-        <p>© {new Date().getFullYear()} ZORVEX · Sivaraja Pratheep</p>
+        <p>© {new Date().getFullYear()} SPLANJOX · Sivaraja Pratheep</p>
       </div>
     </footer>
   );
