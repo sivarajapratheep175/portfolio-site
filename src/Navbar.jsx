@@ -1,46 +1,175 @@
-import "./Navbar.css";
+import { useEffect, useState } from "react";
+import { Download, Menu, X } from "lucide-react";
+
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
 
 function Navbar() {
-  return (
-    <nav className="navbar">
-      <div className="navbar-right">
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+  const [activeSection, setActiveSection] = useState("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-        <div className="nav-socials" aria-label="Social profiles">
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  function handleNavClick(id) {
+    setActiveSection(id);
+    setMobileMenuOpen(false);
+  }
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
+        {/* Zone 1: Brand wordmark */}
+        <a
+          href="#home"
+          onClick={() => handleNavClick("home")}
+          className="whitespace-nowrap shrink-0 text-base font-bold tracking-tight text-slate-900 transition-colors hover:text-blue-600"
+        >
+          Sivaraja Pratheep
+        </a>
+
+        {/* Zone 2: Primary single-line navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-7 md:flex"
+        >
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? "text-blue-600"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 -bottom-0.5 left-0 h-0.5 bg-blue-600"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Single primary action on desktop / menu toggle on mobile */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
-            className="social-linkedin"
-            href="https://www.linkedin.com/in/sivarajapratheep175/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn profile"
-            title="LinkedIn"
+            href="/assets/aistudio/SivarajaPratheep__2__5970178c.pdf"
+            download="Sivaraja_Pratheep_CV.pdf"
+            className="hidden items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 md:inline-flex"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.8V9.8h2.5V18ZM7.05 8.7a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.2 18h-2.5v-4c0-.96-.02-2.2-1.34-2.2-1.34 0-1.55 1.05-1.55 2.13V18h-2.5V9.8h2.4v1.12h.04c.34-.64 1.15-1.31 2.37-1.31 2.54 0 3.01 1.67 3.01 3.84V18Z" />
-            </svg>
-            <span className="nav-social-label">LinkedIn</span>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download CV
           </a>
-          <a
-            className="social-github"
-            href="https://github.com/sivarajapratheep175"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profile"
-            title="GitHub"
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 md:hidden"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.65 1.78 3.83 1.36.1-.7.39-1.18.7-1.45-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-            </svg>
-            <span className="nav-social-label">GitHub</span>
-          </a>
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
-    </nav>
+
+      {/* Mobile navigation drawer */}
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-slate-200 bg-white px-5 py-4 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-blue-50 text-blue-600"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+          <div className="mt-4 border-t border-slate-200 pt-4">
+            <a
+              href="/assets/aistudio/SivarajaPratheep__2__5970178c.pdf"
+              download="Sivaraja_Pratheep_CV.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download CV
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }
+
 export default Navbar;
