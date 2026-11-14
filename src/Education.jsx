@@ -21,7 +21,7 @@ function Education() {
               Education &amp; Experience
             </p>
             <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Academic Background &amp; Work History
+              Academic Background &amp; Work Experience
             </h2>
           </div>
 
@@ -31,19 +31,19 @@ function Education() {
           </p>
         </div>
 
-        <div className="mt-8 space-y-6">
-          {/* University of Jaffna */}
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+        {/* Education Timeline Block */}
+        <div className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          <div className="p-6 sm:p-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-600">
-                  <GraduationCap className="h-6 w-6" aria-hidden="true" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-600">
+                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-xs font-medium text-slate-500">
                     Undergraduate Degree
                   </p>
-                  <h3 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
+                  <h3 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900">
                     University of Jaffna
                   </h3>
                   <p className="mt-1 text-base font-medium text-blue-600">
@@ -60,82 +60,79 @@ function Education() {
               </div>
             </div>
 
-            <div className="mt-6 border-t border-slate-200 pt-6">
-              <p className="text-sm font-semibold text-slate-900">
+            <div className="mt-6 border-t border-slate-100 pt-5">
+              <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
                 Core Academic Focus
               </p>
-              <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {courseworkFocus.map((topic) => (
-                  <li
-                    key={topic}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700"
-                  >
-                    {topic}
-                  </li>
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-700">
+                {courseworkFocus.map((topic, index) => (
+                  <span key={topic} className="inline-flex items-center gap-3">
+                    <span>{topic}</span>
+                    {index < courseworkFocus.length - 1 && (
+                      <span aria-hidden="true" className="text-slate-300">
+                        ·
+                      </span>
+                    )}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Secondary Education */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    Secondary Education
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold tracking-tight text-slate-900">
-                    Methodist Central College
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-slate-700">
-                    Studied Mathematics
-                  </p>
-                </div>
-                <span className="shrink-0 text-sm font-medium text-slate-500 tabular-nums">
-                  Jan 2020 – Feb 2023
-                </span>
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+              <div>
+                <p className="text-xs font-medium text-slate-500">
+                  Secondary Education
+                </p>
+                <h3 className="mt-0.5 text-lg font-bold tracking-tight text-slate-900">
+                  Methodist Central College
+                </h3>
+                <p className="mt-0.5 text-sm font-medium text-slate-700">
+                  Studied Mathematics
+                </p>
               </div>
+              <span className="shrink-0 text-sm font-medium text-slate-500 tabular-nums">
+                Jan 2020 – Feb 2023
+              </span>
             </div>
+          </div>
 
-            {/* Part-Time Employment */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-600">
+          {/* Part-Time Work Experience */}
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-blue-600">
                   <Briefcase className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <div>
-                      <p className="text-xs font-medium text-slate-500">
-                        Part-Time Employment
-                      </p>
-                      <h3 className="mt-0.5 text-lg font-bold tracking-tight text-slate-900">
-                        Advertisement &amp; News Support Assistant
-                      </h3>
-                      <p className="mt-0.5 text-sm font-medium text-blue-600">
-                        Thamilkural Newspaper, Jaffna
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-sm font-medium text-slate-500 tabular-nums">
-                      Dec 2025 – Sep 2026
-                    </span>
-                  </div>
-
-                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-600">
-                    <li>
-                      • Collected customer advertisements, prepared bills,
-                      maintained records, and edited advertisement and news
-                      content.
-                    </li>
-                    <li>
-                      • Assisted the editorial team with print preparation and
-                      ensured published materials were accurate and clear.
-                    </li>
-                  </ul>
+                <div>
+                  <p className="text-xs font-medium text-slate-500">
+                    Part-Time Experience
+                  </p>
+                  <h3 className="mt-0.5 text-lg font-bold tracking-tight text-slate-900">
+                    Advertisement &amp; News Support Assistant
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-blue-600">
+                    Thamilkural Newspaper, Jaffna
+                  </p>
                 </div>
               </div>
+
+              <span className="shrink-0 text-sm font-medium text-slate-600 tabular-nums">
+                Dec 2025 – Sep 2026
+              </span>
             </div>
+
+            <ul className="mt-4 space-y-2 pl-0 text-sm leading-relaxed text-slate-600 md:pl-15">
+              <li>
+                • Handled customer advertisement intake, prepared billing records,
+                and maintained organized administrative logs.
+              </li>
+              <li>
+                • Edited advertisement and news copy and supported the editorial
+                team with pre-print preparation to ensure clarity and accuracy.
+              </li>
+            </ul>
           </div>
         </div>
       </div>
