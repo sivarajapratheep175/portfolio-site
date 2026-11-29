@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
-import profilePic from "./assets/profilepic.jpeg";
+import profilePic from "./assets/ProfilePic.jpeg";
 
 function Hero() {
   const [imageError, setImageError] = useState(false);
