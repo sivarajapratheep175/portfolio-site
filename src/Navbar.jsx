@@ -103,8 +103,8 @@ function Navbar() {
         {/* Zone 3: Single primary action on desktop / menu toggle on mobile */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/assets/aistudio/SivarajaPratheep__2__5970178c.pdf"
-            download="Sivaraja_Pratheep_CV.pdf"
+            href="/assets/aistudio/Resume(Sivaraja Pratheep).pdf"
+            download="Sivaraja_Pratheep_Resume.pdf"
             className="hidden items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 md:inline-flex"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
