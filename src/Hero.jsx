@@ -42,7 +42,7 @@ function Hero() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
-              href="/assets/aistudio/SivarajaPratheep__2__5970178c.pdf"
+              href="/assets/aistudio/Resume(Sivaraja Pratheep).pdf"
               download="Sivaraja_Pratheep_CV.pdf"
               className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 whitespace-nowrap transition-colors hover:border-slate-400 hover:bg-slate-50"
             >
